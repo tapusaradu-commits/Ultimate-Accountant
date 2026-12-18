@@ -1,0 +1,9 @@
+{
+  "name": "ultimate-accountant",
+  "description": "Skill-uri Claude pentru cabinete de contabilitate: ce documente lipsesc de la fiecare client și ciorne de email de reamintire. Nimic nu se trimite fără acordul tău.",
+  "version": "0.1.0",
+  "author": { "name": "tapusaradu-commits", "url": "https://github.com/tapusaradu-commits" },
+  "homepage": "https://github.com/tapusaradu-commits/Ultimate-Accountant",
+  "repository": "https://github.com/tapusaradu-commits/Ultimate-Accountant",
+  "keywords": ["contabilitate", "documente", "e-factura", "cabinet contabil", "romania"]
+}

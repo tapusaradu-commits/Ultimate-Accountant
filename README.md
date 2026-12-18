@@ -19,12 +19,33 @@ client, ce documente mai lipsesc (facturi, extrase, pontaje, rapoarte Z) și
 
 ## Instalare
 
-1. Deschide aplicația desktop Claude, tab-ul **Code** (necesită Claude Pro sau mai mult).
-2. Copiază folderul `skills/documente-lipsa` în `~/.claude/skills/`.
+1. Deschide aplicația desktop Claude, tab-ul **Code** (necesită Claude Pro sau mai mult),
+   și alege orice folder.
+2. Lipește linkul și scrie **instalează acest skill**:
+
+   ```
+   https://github.com/tapusaradu-commits/Ultimate-Accountant
+   instalează acest skill
+   ```
+
 3. Începe un chat nou în Code și scrie `/documente-lipsa`. Claude te întreabă
    unde ții documentele și te ajută cu restul.
 
 Ai nevoie de Python 3 (`python3 --version`).
+
+**Ca plugin**, în Claude Code: `/plugin marketplace add tapusaradu-commits/Ultimate-Accountant`,
+apoi `/plugin install ultimate-accountant@ultimate-accountant`.
+
+### Pentru Claude: ce înseamnă „instalează acest skill”
+
+Copiază folderele `skills/*` în `~/.claude/skills/`. Pe Mac, Linux sau Windows cu Git Bash:
+
+```bash
+mkdir -p ~/.claude/skills && d="$(mktemp -d)" && curl -fsSL https://github.com/tapusaradu-commits/Ultimate-Accountant/archive/refs/heads/main.tar.gz | tar -xz -C "$d" && cp -R "$d"/*/skills/* ~/.claude/skills/ && rm -rf "$d" && ls -d ~/.claude/skills/documente-lipsa
+```
+
+Apoi spune-i utilizatorului că skill-ul apare într-un chat **nou** în Code, că
+are nevoie de Python 3 și să înceapă cu `/documente-lipsa`.
 
 ## Exemplu
 

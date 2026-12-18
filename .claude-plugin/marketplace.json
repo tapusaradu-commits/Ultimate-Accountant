@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ultimate-accountant",
+  "description": "Skill-uri Claude pentru cabinete de contabilitate din România",
+  "owner": { "name": "tapusaradu-commits", "url": "https://github.com/tapusaradu-commits" },
+  "plugins": [
+    {
+      "name": "ultimate-accountant",
+      "description": "Ce documente lipsesc de la fiecare client și ciorne de email de reamintire. Nimic nu se trimite fără acordul tău.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/tapusaradu-commits/Ultimate-Accountant"
+    }
+  ]
+}
