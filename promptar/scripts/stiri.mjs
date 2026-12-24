@@ -36,7 +36,7 @@ function mesaj(e) {
 }
 
 async function iaSursa(sursa, acum) {
-  const stare = { nume: sursa.nume, categorie: sursa.categorie, limba: sursa.limba, site: sursa.site };
+  const stare = { nume: sursa.nume, categorie: sursa.categorie, limba: sursa.limba, site: sursa.site, url: sursa.url };
   try {
     const stiri = pregateste(citesteFlux(await descarca(sursa.url)), sursa, acum);
     return { stiri, stare: { ...stare, ok: true, articole: stiri.length } };
@@ -58,12 +58,12 @@ function raporteaza(stari) {
   const bune = stari.filter((s) => s.ok);
   const cazute = stari.filter((s) => !s.ok);
   for (const s of stari) {
-    console.log(`${s.ok ? 'ok   ' : 'EROARE'} ${s.categorie.padEnd(7)} ${s.nume}: ${s.ok ? `${s.articole} articole` : s.eroare}`);
+    console.log(`${s.ok ? 'ok    ' : 'EROARE'} ${s.categorie.padEnd(7)} ${s.nume}: ${s.ok ? `${s.articole} articole` : s.eroare}  ${s.url}`);
   }
   if (process.env.GITHUB_ACTIONS) {
     console.log(`::notice title=Surse care merg (${bune.length}/${stari.length})::${bune.map((s) => `${s.nume} ${s.articole}`).join(' · ')}`);
     if (cazute.length) {
-      console.log(`::warning title=Surse căzute (${cazute.length})::${cazute.map((s) => `${s.nume}: ${s.eroare}`).join(' · ')}`);
+      console.log(`::warning title=Surse căzute (${cazute.length})::${cazute.map((s) => `${s.url}: ${s.eroare}`).join(' · ')}`);
     }
   }
 }
@@ -86,9 +86,10 @@ async function main() {
   }
 
   // O sursă căzută o oră nu trebuie să-și piardă știrile: le păstrăm pe cele de data trecută.
-  const cazute = new Set(stari.filter((s) => !s.ok).map((s) => s.nume));
+  const cheie = (nume, categorie) => `${nume}|${categorie}`;
+  const cazute = new Set(stari.filter((s) => !s.ok).map((s) => cheie(s.nume, s.categorie)));
   const limita = new Date(acum - 7 * 24 * 3_600_000).toISOString();
-  const pastrate = (await stirileDinainte()).filter((s) => cazute.has(s.sursa) && s.data >= limita);
+  const pastrate = (await stirileDinainte()).filter((s) => cazute.has(cheie(s.sursa, s.categorie)) && s.data >= limita);
 
   const stiri = aduna([...rezultate.flatMap((r) => r.stiri), ...pastrate]);
   await writeFile(STIRI, JSON.stringify({ generat: acum.toISOString(), surse: stari, stiri }, null, 1) + '\n');

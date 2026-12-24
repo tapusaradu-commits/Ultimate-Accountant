@@ -138,54 +138,75 @@ export function pregateste(articole, sursa, acum, { zile = 7, maxim = 12 } = {})
 }
 
 const CUVINTE_GOALE = new Set(
-  `the and for with from into over after that this its are was has have will new how why what says say
-   din pentru care este sunt mai dupa cum cat catre prin spre fost sau ale lui lor intre fata una unui unei`
-    .split(/\s+/),
+  `the and for with from into over after that this its are was has have will new how why what says you not can now all more than about
+   din pentru care este sunt mai dupa cum cat catre prin spre fost sau ale lui lor intre fata una unui unei cel cea cele cei fara doar inca avea are iar acest aceasta
+   video foto analiza interviu`.split(/\s+/),
 );
 
-export function cuvinteCheie(titlu) {
+/** Rădăcinile cuvintelor din titlu: primele 5 litere, ca „Rusia” și „Rusiei” sau „ban” și „bans” să se întâlnească. */
+export function radacini(titlu) {
   const simplu = titlu.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  return new Set(
-    simplu.split(/[^a-z0-9]+/).filter((c) => (c.length > 2 || /\d/.test(c)) && !CUVINTE_GOALE.has(c)),
-  );
-}
-
-/** Două titluri vorbesc despre același subiect dacă împart cel puțin 4 cuvinte și jumătate din total. */
-export function acelasiSubiect(a, b) {
-  let comune = 0;
-  for (const c of a) if (b.has(c)) comune++;
-  return comune >= 4 && comune / (a.size + b.size - comune) >= 0.5;
+  const cuvinte = simplu.split(/[^a-z0-9]+/).filter((c) => (c.length > 2 || /\d/.test(c)) && !CUVINTE_GOALE.has(c));
+  return new Set(cuvinte.map((c) => c.slice(0, 5)));
 }
 
 /**
- * Ordonează după dată, scoate dublurile și adună sub același titlu sursele care scriu despre
- * același subiect în 48 de ore. Câte surse îl acoperă e cel mai bun semn că subiectul contează.
+ * Cât de mult vorbesc două titluri despre același lucru, de la 0 la 1. Cuvintele rare în titlurile
+ * zilei („Verbund”) cântăresc mai mult decât cele care apar peste tot („OpenAI”, „România”).
  */
-export function aduna(stiri, { maximPeCategorie = 40 } = {}) {
-  const vazute = new Set();
+export function comparator(titluri) {
+  const frecventa = new Map();
+  for (const t of titluri) for (const r of t) frecventa.set(r, (frecventa.get(r) ?? 0) + 1);
+  const greutate = (r) => Math.log(1 + titluri.length / (frecventa.get(r) ?? 1)) ** 2;
+  const norma = (t) => Math.sqrt([...t].reduce((suma, r) => suma + greutate(r), 0));
+  return (a, b) => {
+    const comune = [...a].filter((r) => b.has(r));
+    if (comune.length < 2) return 0;
+    return comune.reduce((suma, r) => suma + greutate(r), 0) / (norma(a) * norma(b));
+  };
+}
+
+// Ales pe titluri reale: sub 0,3 apar grupări greșite, peste 0,4 se pierd subiecte evidente.
+const PRAG_ACELASI_SUBIECT = 0.3;
+
+/** Știrile unei categorii, luate pe rând de la fiecare sursă, ca publicațiile care scriu mult să nu le acopere pe celelalte. */
+function echilibreaza(stiri, maxim) {
+  const peSurse = Object.values(Object.groupBy(stiri, (s) => s.sursa));
+  const alese = stiri.filter((s) => s.altele);
+  for (let rand = 0; alese.length < maxim && peSurse.some((s) => s.length > rand); rand++) {
+    const urmatoarele = peSurse.flatMap((s) => s[rand] ?? []).filter((s) => !s.altele);
+    alese.push(...urmatoarele.slice(0, maxim - alese.length));
+  }
+  return alese;
+}
+
+const dupaData = (a, b) => b.data.localeCompare(a.data);
+
+/**
+ * Scoate dublurile și adună sub cel mai nou titlu sursele care scriu despre același subiect în
+ * 48 de ore. Câte surse îl acoperă e cel mai bun semn că subiectul contează.
+ */
+export function aduna(stiri, { maximPeCategorie = 36 } = {}) {
+  const unice = [...new Map([...stiri].reverse().map((s) => [s.id, s])).values()].sort(dupaData);
+  const titluri = new Map(unice.map((s) => [s, radacini(s.titlu)]));
+  const asemanare = comparator([...titluri.values()]);
+
   const grupuri = [];
-  const peCategorie = {};
-
-  for (const stire of [...stiri].sort((a, b) => b.data.localeCompare(a.data))) {
-    if (vazute.has(stire.id)) continue;
-    vazute.add(stire.id);
-
-    const cuvinte = cuvinteCheie(stire.titlu);
+  for (const stire of unice) {
     const grup = grupuri.find(
       (g) =>
-        Date.parse(g.stire.data) - Date.parse(stire.data) <= 48 * ORE &&
-        g.stire.sursa !== stire.sursa &&
-        !g.altele.some((s) => s.sursa === stire.sursa) &&
-        acelasiSubiect(g.cuvinte, cuvinte),
+        Date.parse(g.data) - Date.parse(stire.data) <= 48 * ORE &&
+        asemanare(titluri.get(g.cap), titluri.get(stire)) >= PRAG_ACELASI_SUBIECT,
     );
-    if (grup) {
-      grup.altele.push({ sursa: stire.sursa, url: stire.url });
-      continue;
-    }
-
-    peCategorie[stire.categorie] ??= 0;
-    if (peCategorie[stire.categorie]++ < maximPeCategorie) grupuri.push({ stire, cuvinte, altele: [] });
+    if (!grup) grupuri.push({ cap: stire, data: stire.data, altele: [] });
+    else if (![grup.cap, ...grup.altele].some((s) => s.sursa === stire.sursa)) grup.altele.push(stire);
+    else grupuri.push({ cap: stire, data: stire.data, altele: [] });
   }
 
-  return grupuri.map(({ stire, altele }) => (altele.length ? { ...stire, altele } : stire));
+  const adunate = grupuri.map(({ cap, altele }) =>
+    altele.length ? { ...cap, altele: altele.map(({ sursa, url }) => ({ sursa, url })) } : cap,
+  );
+  return Object.values(Object.groupBy(adunate, (s) => s.categorie))
+    .flatMap((s) => echilibreaza(s, maximPeCategorie))
+    .sort(dupaData);
 }
