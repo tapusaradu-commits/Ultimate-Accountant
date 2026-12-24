@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Promptar, știri și prompturi</title>
+<meta name="claude:search" content="Aplicație în română care adună titluri din AI, tech și finanțe și face din fiecare un prompt gata de folosit în Claude, ChatGPT sau Gemini. Are și o bibliotecă de prompturi pentru firme mici, un atelier care construiește un prompt din câteva întrebări și un profil care intră singur în fiecare prompt. Pagina e împărțită în două: știrile pe alb, promptul pe un câmp verde-mentă. Alte nume: cititor de știri, flux RSS, bibliotecă de prompturi.">
+<meta name="description" content="Știri din AI, tech și finanțe, transformate în prompturi gata de folosit. Plus o bibliotecă de prompturi pentru firme mici.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icoane/promptar.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icoane/promptar-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<button type="button" class="sari" id="sari">Sari la prompt</button>
+<svg hidden>
+  <symbol id="i-marca" viewBox="0 0 24 24"><path d="M3 4l8 8-8 8M12 20h9" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+  <symbol id="i-stea" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.6l6.1-.8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bifa" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+</svg>
+<header>
+  <a class="marca" href="#stiri"><svg aria-hidden="true"><use href="#i-marca"/></svg>Promptar</a>
+  <nav aria-label="Secțiuni">
+    <a href="#stiri">Știri</a>
+    <a href="#prompturi">Prompturi</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#profil">Profil</a>
+  </nav>
+</header>
+<main id="vedere"><p class="gol">Se încarcă știrile…</p></main>
+<div id="toast" role="status"></div>
+<noscript><p class="gol">Promptar are nevoie de JavaScript ca să pornească.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

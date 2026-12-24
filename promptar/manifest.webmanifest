@@ -1,0 +1,15 @@
+{
+  "name": "Promptar, știri și prompturi",
+  "short_name": "Promptar",
+  "description": "Știri din AI, tech și finanțe, transformate în prompturi gata de folosit.",
+  "lang": "ro",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b0c0b",
+  "icons": [
+    { "src": "icoane/promptar-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icoane/promptar-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

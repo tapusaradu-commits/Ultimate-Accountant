@@ -1,6 +1,7 @@
 // Citirea și curățarea fluxurilor RSS/Atom. Doar funcții pure: fără rețea, fără fișiere.
 import { createHash } from 'node:crypto';
 import { DomUtils, parseDocument } from 'htmlparser2';
+import { faraUrmarire } from '../js/logica.js';
 
 /**
  * Art. 94^1 din Legea 8/1996: dintr-o publicație de presă se pot folosi liber doar
@@ -43,13 +44,9 @@ export function citesteData(text) {
   return Number.isNaN(ms) ? null : new Date(ms);
 }
 
-/** Aceeași adresă fără parametri de urmărire, ca să recunoaștem articolul din mai multe fluxuri. */
+/** O singură formă pentru aceeași adresă, ca să recunoaștem articolul din mai multe fluxuri. */
 export function adresaCanonica(url) {
-  const u = new URL(url);
-  u.hash = '';
-  for (const p of [...u.searchParams.keys()]) {
-    if (/^(utm_|at_|mc_)|^(fbclid|gclid|cmpid|ocid)$/i.test(p)) u.searchParams.delete(p);
-  }
+  const u = new URL(faraUrmarire(url));
   return `${u.host.replace(/^www\./, '')}${u.pathname.replace(/\/$/, '')}${u.search}`;
 }
 

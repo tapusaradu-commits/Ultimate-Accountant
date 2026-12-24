@@ -9,10 +9,6 @@
   { "nume": "The Verge", "categorie": "ai", "limba": "en", "presa": true, "site": "https://www.theverge.com", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" },
   { "nume": "The Decoder", "categorie": "ai", "limba": "en", "presa": true, "site": "https://the-decoder.com", "url": "https://the-decoder.com/feed/" },
   { "nume": "Ars Technica", "categorie": "ai", "limba": "en", "presa": true, "site": "https://arstechnica.com", "url": "https://arstechnica.com/ai/feed/" },
-  { "nume": "HotNews", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://hotnews.ro", "url": "https://hotnews.ro/tag/inteligenta-artificiala/feed" },
-  { "nume": "start-up.ro", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://start-up.ro", "url": "https://start-up.ro/tag/inteligenta-artificiala/feed/" },
-  { "nume": "StartupCafe", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://startupcafe.ro", "url": "https://startupcafe.ro/tag/inteligenta-artificiala/feed" },
-  { "nume": "Economedia", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://economedia.ro", "url": "https://economedia.ro/tag/inteligenta-artificiala/feed" },
   { "nume": "CursDeGuvernare", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://cursdeguvernare.ro", "url": "https://cursdeguvernare.ro/tag/inteligenta-artificiala/feed" },
   { "nume": "Arena IT", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://arenait.ro", "url": "https://arenait.ro/tag/inteligenta-artificiala/feed/" },
 
