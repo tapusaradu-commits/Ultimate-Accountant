@@ -56,6 +56,8 @@ jobs:
           ADRESA: ${{ needs.pages.outputs.adresa }}
         run: curl -fsSL --max-time 20 "${ADRESA%/}/date/stiri.json" -o date/stiri.json || true
       - run: npm run stiri
+      - name: Știrile adunate (pentru verificare)
+        run: cat date/stiri.json
       - name: Pregătește site-ul
         run: |
           mkdir ../_site
