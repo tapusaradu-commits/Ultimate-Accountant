@@ -86,10 +86,9 @@ async function main() {
   }
 
   // O sursă căzută o oră nu trebuie să-și piardă știrile: le păstrăm pe cele de data trecută.
-  const cheie = (nume, categorie) => `${nume}|${categorie}`;
-  const cazute = new Set(stari.filter((s) => !s.ok).map((s) => cheie(s.nume, s.categorie)));
+  const cazute = new Set(stari.filter((s) => !s.ok).map((s) => s.nume));
   const limita = new Date(acum - 7 * 24 * 3_600_000).toISOString();
-  const pastrate = (await stirileDinainte()).filter((s) => cazute.has(cheie(s.sursa, s.categorie)) && s.data >= limita);
+  const pastrate = (await stirileDinainte()).filter((s) => cazute.has(s.sursa) && s.data >= limita);
 
   const stiri = aduna([...rezultate.flatMap((r) => r.stiri), ...pastrate]);
   await writeFile(STIRI, JSON.stringify({ generat: acum.toISOString(), surse: stari, stiri }, null, 1) + '\n');

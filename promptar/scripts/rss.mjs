@@ -110,6 +110,26 @@ export function decodeaza(octeti, tipContinut = '') {
   }
 }
 
+const faraDiacritice = (text) => text.normalize('NFD').replace(/\p{M}/gu, '');
+
+/** Reduceri, topuri interne și urări: apar în fluxuri, dar nu sunt știri. */
+export function eStire(titlu) {
+  return !/\b(percent off|gift guide|gifts? (you|for)|best .*deals|coupon|promo codes?|cele mai citite|cele mai interesante articole|va ureaza|horoscop)\b|% off\b/i.test(
+    faraDiacritice(titlu),
+  );
+}
+
+/**
+ * Sursele de AI sunt toate în engleză, așa că știrile românești despre AI vin din celelalte
+ * categorii. „AI” se caută cu majuscule: „ai” e și cuvânt românesc.
+ */
+export function categoria(titlu, sursa) {
+  const despreAI =
+    /\bAI\b/.test(titlu) ||
+    /\b(inteligent\S* artificial\S*|chatgpt|openai|anthropic|claude|gemini|copilot|deepseek|nvidia)\b/i.test(faraDiacritice(titlu));
+  return sursa.limba === 'ro' && despreAI ? 'ai' : sursa.categorie;
+}
+
 /**
  * Articolele unei surse, în forma publicată. Pentru presă păstrăm doar titlul; extrasul apare
  * numai la instituții și companii, care își publică singure comunicatele.
@@ -117,7 +137,7 @@ export function decodeaza(octeti, tipContinut = '') {
 export function pregateste(articole, sursa, acum, { zile = 7, maxim = 12 } = {}) {
   const limitaVeche = acum.getTime() - (sursa.zile ?? zile) * 24 * ORE;
   return articole
-    .filter((a) => a.data.getTime() >= limitaVeche)
+    .filter((a) => a.data.getTime() >= limitaVeche && eStire(a.titlu))
     .sort((a, b) => b.data - a.data)
     .slice(0, maxim)
     .map((a) => {
@@ -128,7 +148,7 @@ export function pregateste(articole, sursa, acum, { zile = 7, maxim = 12 } = {})
         titlu,
         url: a.url,
         sursa: sursa.nume,
-        categorie: sursa.categorie,
+        categorie: categoria(a.titlu, sursa),
         limba: sursa.limba,
         // Unele fluxuri trimit ora locală fără fus: nu arătăm știri „din viitor”.
         data: new Date(Math.min(a.data.getTime(), acum.getTime())).toISOString(),
@@ -145,7 +165,7 @@ const CUVINTE_GOALE = new Set(
 
 /** Rădăcinile cuvintelor din titlu: primele 5 litere, ca „Rusia” și „Rusiei” sau „ban” și „bans” să se întâlnească. */
 export function radacini(titlu) {
-  const simplu = titlu.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const simplu = faraDiacritice(titlu).toLowerCase();
   const cuvinte = simplu.split(/[^a-z0-9]+/).filter((c) => (c.length > 2 || /\d/.test(c)) && !CUVINTE_GOALE.has(c));
   return new Set(cuvinte.map((c) => c.slice(0, 5)));
 }

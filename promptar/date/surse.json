@@ -9,6 +9,12 @@
   { "nume": "The Verge", "categorie": "ai", "limba": "en", "presa": true, "site": "https://www.theverge.com", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" },
   { "nume": "The Decoder", "categorie": "ai", "limba": "en", "presa": true, "site": "https://the-decoder.com", "url": "https://the-decoder.com/feed/" },
   { "nume": "Ars Technica", "categorie": "ai", "limba": "en", "presa": true, "site": "https://arstechnica.com", "url": "https://arstechnica.com/ai/feed/" },
+  { "nume": "HotNews", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://hotnews.ro", "url": "https://hotnews.ro/tag/inteligenta-artificiala/feed" },
+  { "nume": "start-up.ro", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://start-up.ro", "url": "https://start-up.ro/tag/inteligenta-artificiala/feed/" },
+  { "nume": "StartupCafe", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://startupcafe.ro", "url": "https://startupcafe.ro/tag/inteligenta-artificiala/feed" },
+  { "nume": "Economedia", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://economedia.ro", "url": "https://economedia.ro/tag/inteligenta-artificiala/feed" },
+  { "nume": "CursDeGuvernare", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://cursdeguvernare.ro", "url": "https://cursdeguvernare.ro/tag/inteligenta-artificiala/feed" },
+  { "nume": "Arena IT", "categorie": "ai", "limba": "ro", "presa": true, "site": "https://arenait.ro", "url": "https://arenait.ro/tag/inteligenta-artificiala/feed/" },
 
   { "nume": "TechCrunch", "categorie": "tech", "limba": "en", "presa": true, "site": "https://techcrunch.com", "url": "https://techcrunch.com/feed/" },
   { "nume": "The Verge", "categorie": "tech", "limba": "en", "presa": true, "site": "https://www.theverge.com", "url": "https://www.theverge.com/rss/index.xml" },
@@ -29,9 +35,6 @@
   { "nume": "Profit.ro", "categorie": "finante", "limba": "ro", "presa": true, "site": "https://www.profit.ro", "url": "https://www.profit.ro/rss" },
   { "nume": "StartupCafe", "categorie": "finante", "limba": "ro", "presa": true, "site": "https://startupcafe.ro", "url": "https://startupcafe.ro/feed" },
   { "nume": "Contzilla", "categorie": "finante", "limba": "ro", "presa": true, "site": "https://contzilla.ro", "url": "https://contzilla.ro/feed" },
-  { "nume": "Universul Fiscal", "categorie": "finante", "limba": "ro", "presa": true, "site": "https://universulfiscal.ro", "url": "https://universulfiscal.ro/feed" },
-  { "nume": "Fiscalitatea", "categorie": "finante", "limba": "ro", "presa": true, "site": "https://www.fiscalitatea.ro", "url": "https://www.fiscalitatea.ro/feed" },
-  { "nume": "CECCAR Business Magazine", "categorie": "finante", "limba": "ro", "presa": true, "site": "https://www.ceccarbusinessmagazine.ro", "url": "https://www.ceccarbusinessmagazine.ro/rss" },
   { "nume": "BBC", "categorie": "finante", "limba": "en", "presa": true, "site": "https://www.bbc.com/business", "url": "https://feeds.bbci.co.uk/news/business/rss.xml" },
   { "nume": "CNBC", "categorie": "finante", "limba": "en", "presa": true, "site": "https://www.cnbc.com/finance", "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html" }
 ]

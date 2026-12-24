@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  LIMITA_EXTRAS, adresaCanonica, aduna, citesteData, citesteFlux, decodeaza, pregateste, radacini,
-  scurteaza, textSimplu,
+  LIMITA_EXTRAS, adresaCanonica, aduna, categoria, citesteData, citesteFlux, decodeaza, eStire, pregateste,
+  radacini, scurteaza, textSimplu,
 } from '../scripts/rss.mjs';
 
 const ACUM = new Date('2026-12-24T12:00:00Z');
@@ -101,6 +101,28 @@ test('știrile vechi cad, iar cele „din viitor” primesc ora curentă', () =>
   const r = pregateste([articol('veche', '2026-12-01'), articol('viitor', '2026-12-24T14:00:00Z')], PRESA, ACUM);
   assert.deepEqual(r.map((s) => [s.titlu, s.data]), [['viitor', ACUM.toISOString()]]);
   assert.equal(pregateste([articol('blog', '2026-12-12')], { ...COMPANIE, zile: 21 }, ACUM).length, 1);
+});
+
+test('reducerile, topurile și urările nu sunt știri', () => {
+  for (const titlu of [
+    'Aqara’s feature-rich smart thermostat is 25 percent off for today only',
+    'Here are 25 thoughtful digital gifts you can still pick up before Christmas',
+    'Top 5 cele mai citite ştiri din ZF în ultimele 24 de ore',
+    'Video / CursDeGuvernare și Conferințele CDG vă urează Un Crăciun fericit',
+  ]) assert.equal(eStire(titlu), false, titlu);
+  for (const titlu of [
+    'Tesla delivers first steering-wheel-less Cybercab to private buyer',
+    'Alocări de 1,15 miliarde de lei din Fondul de rezervă',
+    'UK inflation falls to 2.1% in November',
+  ]) assert.equal(eStire(titlu), true, titlu);
+});
+
+test('știrile românești despre AI ajung la AI, celelalte rămân la locul lor', () => {
+  const zf = { categorie: 'tech', limba: 'ro' };
+  assert.equal(categoria('Ministrul Digitalizării: Dezvoltăm AI mai repede decât reușim să testăm', zf), 'ai');
+  assert.equal(categoria('Inteligența artificială schimbă contabilitatea', zf), 'ai');
+  assert.equal(categoria('Ce ai de făcut până la 25 decembrie', zf), 'tech');
+  assert.equal(categoria('Weaponized AI makes cybersecurity my top play', { categorie: 'finante', limba: 'en' }), 'finante');
 });
 
 test('același articol din două fluxuri apare o singură dată, în categoria primului flux', () => {
