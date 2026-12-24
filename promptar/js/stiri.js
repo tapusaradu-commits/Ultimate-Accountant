@@ -41,7 +41,7 @@ function randStire(stire) {
       stire.limba === 'en' && h('span', { class: 'eticheta' }, 'în engleză'),
       stire.altele && h('span', { class: 'eticheta plina' }, cateSurse(stire.altele.length + 1)),
       stire.gasita && h('span', { class: 'eticheta' }, 'găsită de Claude')),
-    h('h3', {}, h('button', { type: 'button', lang: stire.limba }, stire.titlu))));
+    h('h2', {}, h('button', { type: 'button', lang: stire.limba }, stire.titlu))));
 }
 
 /** Prima știre e mare, iar pe telefon arată din start ce poți face cu ea. */
@@ -56,7 +56,7 @@ function randPrima(stire, laMiscare) {
 
 function randBriefing(cate) {
   return h('li', { class: 'briefing' }, h('div', { class: 'rand' },
-    h('h3', {}, h('button', { type: 'button' }, 'Briefingul zilei')),
+    h('h2', {}, h('button', { type: 'button' }, 'Briefingul zilei')),
     h('p', { class: 'meta' }, `Cele mai importante ${cate} titluri, într-un singur prompt`)));
 }
 

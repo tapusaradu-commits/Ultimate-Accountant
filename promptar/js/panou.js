@@ -76,7 +76,10 @@ export function creeazaPanou() {
   const campuriGoale = () => campuri(cuContext()).filter((c) => !ale().valori[c]?.trim());
 
   function arata(descriere) {
-    if (d?.cheie !== descriere.cheie) editeaza = false;
+    if (d?.cheie !== descriere.cheie) {
+      editeaza = false;
+      element.scrollTop = 0;
+    }
     d = descriere;
     if (antet.firstChild !== d.antet) antet.replaceChildren(d.antet);
     actualizeaza();
@@ -98,7 +101,7 @@ export function creeazaPanou() {
       return h('div', {},
         h('label', { for: id }, eticheta(nume)),
         h('textarea', {
-          id, rows: 1, placeholder: d.exemple?.[nume], value: valori[nume] ?? '',
+          id, rows: 2, placeholder: d.exemple?.[nume], value: valori[nume] ?? '',
           oninput: (e) => { valori[nume] = e.target.value; tineMinte(); deseneazaCorp(); deseneazaActiuni(); },
         }));
     }));
@@ -109,7 +112,7 @@ export function creeazaPanou() {
     if (!brut()) return corp.replaceChildren(h('p', { class: 'gol' }, d.gol));
     if (editeaza) {
       const camp = h('textarea', {
-        id: 'prompt-editat', 'aria-label': 'Textul promptului', value: pentruEditare(cuContext(), a.valori),
+        id: 'prompt-editat', rows: 14, 'aria-label': 'Textul promptului', value: pentruEditare(cuContext(), a.valori),
         oninput: (e) => { a.editat = e.target.value; tineMinte(); deseneazaActiuni(); },
       });
       corp.replaceChildren(camp, h('div', { class: 'marunte' },
@@ -192,7 +195,7 @@ export function creeazaPanou() {
       const { text, truncated } = await intreaba(c.replici, { signal, cache: false, onText: (u) => treci('scrie', u.text) });
       treci('gata', text, truncated ? 'Răspunsul s-a oprit la limita de lungime. Cere-i să continue.' : '');
     } catch (e) {
-      treci('gata', c.faza === 'scrie' ? e.text : '', e.cod === 'cancelled' ? 'Oprit.' : e.message);
+      treci('gata', c.faza === 'scrie' ? e.text || c.text : '', e.cod === 'cancelled' ? 'Oprit.' : e.message);
     }
   }
 
@@ -227,7 +230,7 @@ export function creeazaPanou() {
 
   function campRaspuns(c) {
     const camp = h('textarea', {
-      id: 'raspunde', rows: 1, placeholder: 'De exemplu: fă-l de două ori mai scurt', value: c.ciorna,
+      id: 'raspunde', rows: 2, placeholder: 'De exemplu: fă-l de două ori mai scurt', value: c.ciorna,
       oninput: (e) => { c.ciorna = e.target.value; },
       onkeydown: (e) => {
         if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;

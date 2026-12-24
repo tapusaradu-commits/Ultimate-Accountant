@@ -73,3 +73,8 @@ Am primit deja facturile emise, rapoartele Z de la casa de marcat. Vă mulțumim
 Scriptul rulează pe calculatorul tău și nu trimite nimic pe internet.
 Documentele pe care i le dai lui Claude să le citească ajung la Claude, deci
 verifică termenii planului tău și contractele de prelucrare a datelor cu clienții.
+
+## Promptar
+
+În [`promptar/`](promptar/) e o aplicație separată: știri din AI, tech și finanțe, transformate în
+prompturi gata de folosit. Nu se instalează odată cu skill-ul.

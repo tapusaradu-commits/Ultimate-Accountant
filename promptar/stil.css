@@ -20,6 +20,13 @@
   --margine: max(16px, min(3vw, 40px));
   --titlu: "Space Grotesk", system-ui, sans-serif;
 }
+/* Telefoane fără light-dark() (iOS sub 17.5): rămân pe varianta de zi. */
+@supports not (color: light-dark(#fff, #000)) {
+  :root {
+    color-scheme: light; --fond: #fff; --text: #0b0c0b; --text-2: #555c58; --linie: #dde3df; --menta: #b8f5d0;
+    --pe-menta: #0b0c0b; --pe-menta-2: #29553d; --linie-menta: #7fcfa1; --plin: #0b0c0b; --pe-plin: #fff;
+  }
+}
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
@@ -32,7 +39,8 @@ p { margin: 0; }
 a { color: inherit; text-underline-offset: 0.2em; }
 [hidden] { display: none !important; }
 .sari { position: fixed; z-index: 9; top: 8px; left: 8px; background: var(--plin); color: var(--pe-plin); }
-.sari:not(:focus) { transform: translateY(-80px); }
+.sari:not(:focus) { opacity: 0; pointer-events: none; }
+body:not(:has(.panou:not([hidden]))) .sari { display: none; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 input:focus-visible, textarea:focus-visible { outline-width: 2.5px; outline-offset: -1.5px; }
 
@@ -43,6 +51,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 button.plin { background: var(--plin); border-color: var(--plin); color: var(--pe-plin); }
 button.legatura, .marunte button { padding: 8px 0; border: 0; text-decoration: underline; text-underline-offset: 0.2em; }
 input, textarea { display: block; width: 100%; min-height: 48px; padding: 11px 13px; border: 1.5px solid var(--text-2); border-radius: 10px; background: var(--fond); color: var(--text); }
+/* Unde field-sizing nu există, contează rows din HTML. */
 textarea { field-sizing: content; max-height: 60vh; resize: vertical; line-height: 1.5; }
 ::placeholder { color: var(--text-2); opacity: 1; }
 label { display: block; margin-bottom: 6px; font-weight: 600; }
@@ -72,19 +81,19 @@ nav a[aria-current] { color: var(--text); box-shadow: inset 0 -3px var(--text); 
 .grup:first-child { padding-top: 0; }
 .lista-randuri { list-style: none; margin: 0; padding: 0; }
 .rand { position: relative; padding: 15px var(--margine) 17px; border-top: 1px solid var(--linie); }
-.rand h3 { font-size: 19px; font-weight: 500; line-height: 1.28; text-wrap: pretty; }
-.rand h3 button { display: inline; min-height: 0; padding: 0; border: 0; font: inherit; text-align: start; overflow-wrap: anywhere; }
-.rand h3 button::after { content: ""; position: absolute; inset: 0; }
-.rand h3 button:focus-visible { outline: none; }
-.rand h3 button:focus-visible::after { outline: 3px solid currentColor; outline-offset: -4px; }
+.rand :is(h2, h3) { font-size: 19px; font-weight: 500; line-height: 1.28; text-wrap: pretty; }
+.rand :is(h2, h3) button { display: inline; min-height: 0; padding: 0; border: 0; font: inherit; text-align: start; overflow-wrap: anywhere; }
+.rand :is(h2, h3) button::after { content: ""; position: absolute; inset: 0; }
+.rand :is(h2, h3) button:focus-visible { outline: none; }
+.rand :is(h2, h3) button:focus-visible::after { outline: 3px solid currentColor; outline-offset: -4px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-bottom: 4px; color: var(--text-2); font-size: 14px; }
-h3 + .meta { margin: 4px 0 0; }
+.rand :is(h2, h3) + .meta { margin: 4px 0 0; }
 .eticheta { padding: 0 8px; border: 1px solid currentColor; border-radius: 99px; font-size: 13px; line-height: 20px; }
 .eticheta.plina { border-color: var(--plin); background: var(--plin); color: var(--pe-plin); font-weight: 600; }
-.prima h3 { font-size: clamp(28px, 3.1vw, 42px); font-weight: 700; line-height: 1.06; text-wrap: balance; }
-.prima.lunga h3 { font-size: clamp(25px, 2.4vw, 34px); line-height: 1.12; }
+.prima h2 { font-size: clamp(28px, 3.1vw, 42px); font-weight: 700; line-height: 1.06; text-wrap: balance; }
+.prima.lunga h2 { font-size: clamp(25px, 2.4vw, 34px); line-height: 1.12; }
 .prima .rand { padding-block: 22px 26px; }
-.briefing h3 { font-weight: 700; }
+.briefing h2 { font-weight: 700; }
 .invitatie { display: none; }
 
 .ales { background: var(--menta); color: var(--pe-menta); }

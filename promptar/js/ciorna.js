@@ -17,12 +17,15 @@ export const ciorna = {
 
 let temporizator;
 
+const areCeva = ({ valori, editat }) => editat !== null || Object.values(valori).some((v) => v.trim());
+
 function scrie() {
   clearTimeout(temporizator);
   ciorna.la = Date.now();
-  ciorna.panouri = Object.fromEntries(Object.entries(ciorna.panouri).slice(-MAXIM_PANOURI));
+  // În memorie rămân toate: panoul deschis scrie direct în al lui.
+  const panouri = Object.entries(ciorna.panouri).filter(([, p]) => areCeva(p)).slice(-MAXIM_PANOURI);
   try {
-    localStorage.setItem(CHEIE, JSON.stringify(ciorna));
+    localStorage.setItem(CHEIE, JSON.stringify({ ...ciorna, panouri: Object.fromEntries(panouri) }));
   } catch {
     // Fără stocare în browser, aplicația merge la fel, doar că nu ține minte ciornele.
   }

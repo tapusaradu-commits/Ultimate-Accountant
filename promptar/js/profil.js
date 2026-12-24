@@ -11,7 +11,7 @@ export function vedereProfil(vedere) {
 
   const campuri = CAMPURI_PROFIL.map(({ id, eticheta, exemplu: text }) => {
     const camp = h('textarea', {
-      id: `profil-${id}`, rows: 1, placeholder: text,
+      id: `profil-${id}`, rows: 2, placeholder: text,
       oninput: () => {
         ciorna.profil = Object.fromEntries(campuri.map((c) => [c.id, c.camp.value]));
         tineMinte();
@@ -21,7 +21,7 @@ export function vedereProfil(vedere) {
     return { id, camp, element: h('div', { class: 'intrebare' }, h('label', { for: camp.id }, eticheta), camp) };
   });
   const buton = h('button', { type: 'button', class: 'plin', onclick: salveazaProfilul }, 'Salvează profilul');
-  const adus = h('textarea', { id: 'date-aduse', rows: 2, placeholder: '{"profil": …' });
+  const adus = h('textarea', { id: 'date-aduse', rows: 4, placeholder: '{"profil": …' });
 
   vedere.append(
     h('div', { class: 'stanga' },
@@ -92,7 +92,7 @@ export function vedereProfil(vedere) {
       if (Object.keys(date.profil).length) await pune('profil', 'eu', { ...stocare.profil.eu, ...date.profil });
       for (const id of date.favorite) await pune('favorite', id, { creat });
       for (const p of noi) await pune('prompturi', crypto.randomUUID(), { ...p, creat });
-    })(), `Gata: profilul, ${date.favorite.length} favorite și ${noi.length} prompturi noi.`);
+    })(), 'Gata, datele tale sunt aici.');
     if (!mers) return;
     adus.value = '';
     ciorna.profil = null;

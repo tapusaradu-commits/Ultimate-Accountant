@@ -12,7 +12,7 @@ export function vedereAtelier(vedere) {
 
   const intrebari = INTREBARI.map(({ id, eticheta, exemplu }) => {
     const camp = h('textarea', {
-      id: `atelier-${id}`, rows: id === 'scop' ? 3 : 1, placeholder: exemplu, 'aria-describedby': `sfat-${id}`, value: ciorna.atelier[id] ?? '',
+      id: `atelier-${id}`, rows: id === 'scop' ? 4 : 2, placeholder: exemplu, 'aria-describedby': `sfat-${id}`, value: ciorna.atelier[id] ?? '',
       oninput: (e) => { ciorna.atelier[id] = e.target.value; tineMinte(); actualizeaza(); },
     });
     const sfat = h('p', { class: 'sfat', id: `sfat-${id}` });

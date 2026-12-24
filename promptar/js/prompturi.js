@@ -55,7 +55,9 @@ export function vederePrompturi(vedere) {
       mele,
     }[filtru.categorie] ?? PROMPTURI.filter((p) => p.categorie === filtru.categorie);
     const gasite = alese.filter(sePotriveste);
-    if (filtru.categorie !== 'toate' || cuvinte.length) return [{ prompturi: gasite }];
+    if (filtru.categorie !== 'toate' || cuvinte.length) {
+      return [{ titlu: `${gasite.length} ${gasite.length === 1 ? 'prompt' : gasite.length < 20 ? 'prompturi' : 'de prompturi'}`, prompturi: gasite }];
+    }
     return [{ titlu: 'Ale mele', prompturi: mele }, ...CATEGORII.map((c) => ({ titlu: c.nume, prompturi: gasite.filter((p) => p.categorie === c.id) }))];
   }
 
