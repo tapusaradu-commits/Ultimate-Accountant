@@ -1,0 +1,18 @@
+{
+  "name": "promptar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Știri din AI, tech și finanțe, transformate în prompturi gata de folosit",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "stiri": "node scripts/stiri.mjs",
+    "test": "node --test",
+    "local": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "htmlparser2": "^12.0.0"
+  }
+}

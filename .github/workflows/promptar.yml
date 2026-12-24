@@ -1,0 +1,82 @@
+# Promptar: la fiecare modificare rulează testele; pe main ia știrile în fiecare oră și publică site-ul.
+# Publicarea pornește doar după ce alegi Settings → Pages → Source: GitHub Actions.
+name: Promptar
+
+on:
+  push:
+    paths: ['promptar/**', '.github/workflows/promptar.yml']
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promptar-${{ github.ref }}
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pages: read
+    outputs:
+      adresa: ${{ steps.pages.outputs.adresa }}
+    steps:
+      - name: E pornit GitHub Pages?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          adresa=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null) || adresa=
+          echo "adresa=$adresa" >> "$GITHUB_OUTPUT"
+
+  construieste:
+    needs: pages
+    # Fără Pages pornit, rularea din oră în oră n-are ce publica.
+    if: github.event_name != 'schedule' || needs.pages.outputs.adresa != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: promptar
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: promptar/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Știrile publicate data trecută (rezervă pentru sursele care cad)
+        if: needs.pages.outputs.adresa != ''
+        env:
+          ADRESA: ${{ needs.pages.outputs.adresa }}
+        run: curl -fsSL --max-time 20 "${ADRESA%/}/date/stiri.json" -o date/stiri.json || true
+      - run: npm run stiri
+      - name: Pregătește site-ul
+        run: |
+          mkdir ../_site
+          cp -R index.html stil.css manifest.webmanifest js date fonturi icoane ../_site/
+        if: github.ref == 'refs/heads/main' && needs.pages.outputs.adresa != ''
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && needs.pages.outputs.adresa != ''
+        with:
+          path: _site
+
+  publica:
+    needs: [pages, construieste]
+    if: github.ref == 'refs/heads/main' && needs.pages.outputs.adresa != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicare.outputs.page_url }}
+    steps:
+      - id: publicare
+        uses: actions/deploy-pages@v5
